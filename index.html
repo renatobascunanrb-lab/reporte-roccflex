@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1e3a5f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reporte RF">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<title>Reporte Diario - Roccflex</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<form class="fc" id="rf">
+  <div class="fh">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="80" height="80" style="border-radius:12px"><rect width="512" height="512" rx="64" fill="#1e3a5f"/><text x="256" y="310" font-family="system-ui,sans-serif" font-size="220" font-weight="700" fill="white" text-anchor="middle">RF</text></svg></div>
+    <div><h1>Reporte Diario de Actividades</h1><p>Instalación de Geosintéticos &amp; Tuberías HDPE</p></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Datos del Proyecto</div>
+    <div class="fg">
+      <div class="fd"><label>Cliente *</label><select id="cliente" required><option value="">Seleccionar</option><option>El Abra</option><option>CMP</option><option>CM San Gerónimo</option><option>Galantas Gold</option><option value="__otro">Otro</option></select><span id="clienteOtroBox" style="display:none;margin-top:4px;position:relative"><input type="text" id="clienteOtro" placeholder="Escribir cliente..." style="padding-right:28px;width:100%;box-sizing:border-box"><span data-action="resetCliente" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);cursor:pointer;font-size:1.1rem;color:#888;line-height:1">&times;</span></span><span class="errmsg">Campo obligatorio</span></div>
+      <div class="fd"><label>Faena *</label><input type="text" id="faena" required><span class="errmsg">Campo obligatorio</span></div>
+      <div class="fd"><label>Proyecto *</label><input type="text" id="proyecto" required><span class="errmsg">Campo obligatorio</span></div>
+      <div class="fd full"><label>Frente de Trabajo *</label><input type="text" id="frenteTrabajo" required><span class="errmsg">Campo obligatorio</span></div>
+      <div class="fd"><label>OC / OS *</label><input type="text" id="oc_os" required><span class="errmsg">Campo obligatorio</span></div>
+      <div class="fd"><label>OT *</label><input type="text" id="ot" required><span class="errmsg">Campo obligatorio</span></div>
+      <div class="fd"><label>Fecha *</label><input type="date" id="fecha" required><span class="errmsg">Campo obligatorio</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Personal en Faena</div>
+    <table class="dt" id="pT"><thead><tr><th>Cargo</th><th>Nombre</th><th class="dc"></th></tr></thead><tbody id="pB"></tbody></table>
+    <div class="ta"><button type="button" class="btn btn-s btn-sm" data-action="addP">+ Agregar persona</button></div>
+    <div class="ds" id="dotS"></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Estado del Frente</div>
+    <div class="ss">
+      <label class="so green"><input type="radio" name="ef" value="normal"><span class="dot"></span> Normal</label>
+      <label class="so yellow"><input type="radio" name="ef" value="atencion"><span class="dot"></span> Atención</label>
+      <label class="so red"><input type="radio" name="ef" value="critico"><span class="dot"></span> Crítico</label>
+    </div>
+    <div id="stD" style="display:none;margin-top:10px"><div class="fd"><label>Detalle</label><textarea id="stN" rows="2"></textarea></div></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Actividades Ejecutadas *</div>
+    <table class="dt" id="aT"><thead><tr><th style="width:40px">N°</th><th>Descripción de la Actividad</th><th class="dc"></th></tr></thead><tbody id="aB"></tbody></table>
+    <div class="ta"><button type="button" class="btn btn-s btn-sm" data-action="addA">+ Agregar actividad</button></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Situaciones que Afectan el Avance</div>
+    <div class="fd"><textarea id="situaciones" rows="2"></textarea></div>
+  </div>
+
+  <div class="sec" id="wS">
+    <div class="st">Registro de Instalación</div>
+    <div id="wB"></div>
+    <div class="addbl">
+      <button type="button" class="btn ag" data-action="addGeo">+ Geosintético</button>
+      <button type="button" class="btn ap" data-action="addPipe">+ Tubería HDPE</button>
+      <button type="button" class="btn af" data-action="addFlange">+ Flanges</button>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Observaciones</div>
+    <div class="fd"><textarea id="observaciones" rows="3"></textarea></div>
+  </div>
+
+  <div class="sec">
+    <div class="st">Registro Fotográfico</div>
+    <div class="pz" id="pZ">
+      <div style="font-size:2rem;margin-bottom:8px;opacity:.4">&#128247;</div>
+      <p>Haga clic o arrastre fotos aquí</p>
+      <p style="font-size:.7rem;margin-top:4px;opacity:.6">JPG, PNG — máx. 10 fotos</p>
+    </div>
+    <input type="file" id="pI" accept="image/*" multiple style="display:none">
+    <div class="pg" id="pG"></div>
+  </div>
+
+  <div class="vb" id="valBox">Complete los campos obligatorios marcados en rojo antes de guardar.</div>
+
+  <div class="fa">
+    <button type="button" class="btn btn-g" data-action="savePDF">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      Guardar PDF
+    </button>
+    <button type="button" class="btn btn-s" data-action="copyTxt">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+      Copiar datos
+    </button>
+    <button type="button" class="btn btn-d" data-action="clearAll">Limpiar</button>
+  </div>
+</form>
+
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.2/html2pdf.bundle.min.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(function(){});
+}
+</script>
+</body>
+</html>
