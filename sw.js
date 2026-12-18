@@ -1,7 +1,9 @@
-const CACHE_NAME = 'reporte-roccflex-v1';
+const CACHE_NAME = 'reporte-roccflex-v2';
 const ASSETS = [
   './',
   './index.html',
+  './style.css',
+  './app.js',
   './manifest.json',
   './icon.svg'
 ];
