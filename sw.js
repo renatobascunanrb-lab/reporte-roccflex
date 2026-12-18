@@ -1,4 +1,4 @@
-const CACHE_NAME = 'reporte-roccflex-v3';
+const CACHE_NAME = 'reporte-roccflex-v4';
 const ASSETS = [
   './',
   './index.html',
